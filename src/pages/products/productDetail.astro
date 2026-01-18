@@ -1,0 +1,79 @@
+---
+// src/pages/products/productDetail.astro
+import "../../styles/global.css"
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Produk - Genexmart</title>
+</head>
+<body class="bg-gray-50">
+    <header class="flex items-center justify-between px-8 bg-white border-b border-gray-100 h-[70px] sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <span class="text-green-600 font-bold text-2xl">🛒 Genexmart</span>
+        </div>
+        <nav class="flex gap-8 text-gray-500 font-medium text-sm">
+            <a href="/" class="hover:text-green-600 transition">Home</a>
+            <a href="#" class="text-green-600 border-b-2 border-green-600">Product Detail</a>
+            <a href="#">Kontak</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto py-10 px-6">
+        <a href="/products" class="text-green-600 hover:underline mb-6 inline-block font-semibold">
+            ← Kembali ke Daftar Produk
+        </a>
+
+        <div class="bg-white rounded-[40px] shadow-sm border border-gray-100 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+            
+            <div class="p-12 bg-green-50/30 flex items-center justify-center border-r border-gray-50">
+                <div class="text-center group">
+                    <div class="text-[120px] filter drop-shadow-xl group-hover:scale-110 transition-transform duration-500">🧼</div>
+                    <p class="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-green-400">Premium Quality</p>
+                </div>
+            </div>
+
+            <div class="p-10 lg:p-16 flex flex-col justify-center">
+                <div class="mb-8">
+                    <span class="bg-yellow-400 text-white text-[10px] font-bold px-3 py-1 rounded-md italic uppercase">Populer</span>
+                    <h1 class="text-4xl font-extrabold text-gray-800 mt-4 leading-tight">Fash Wash<br/>(Pembersih Wajah)</h1>
+                    <p class="text-green-600 font-black text-3xl mt-4 tracking-tighter">Rp 56.000</p>
+                </div>
+
+                <div class="space-y-6 border-t border-gray-100 pt-8">
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-2 uppercase text-xs tracking-widest text-gray-400">Tentang Produk</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                            Fash Wash berkualitas tinggi untuk membersihkan wajah secara maksimal dari debu dan polusi, menjaga kulit tetap segar dan cerah sepanjang hari.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Stok</p>
+                            <p class="text-gray-700 font-bold"> Tersedia</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Kategori</p>
+                            <p class="text-gray-700 font-bold">Skincare</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 pt-6">
+                        <button class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-green-100 transition-all flex items-center justify-center gap-2">
+                            <span>🛒</span> Tambah keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-10 text-gray-400 text-xs">
+        &copy; 2026 Genexmart - Solusi Kebutuhan Anda
+    </footer>
+</body>
+</html>

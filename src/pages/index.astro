@@ -1,11 +1,52 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import FrontendLayout from "../layouts/FrontendLayout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const data = await fetch('http://localhost:3000/categories')
+const categories = await data.json();
+
+const dataProduct = await fetch('http://localhost:3000/products')
+const products = await dataProduct.json();
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<FrontendLayout>
+  <!-- List categori -->
+   <div class="container mx-auto py-10">
+    <div class="flex">
+      <h2 class="text-3xl font-bold">Categories</h2>
+    </div>
+
+    <!--Menampilkan data categories -->
+    <div class="flex mt-10 items-center gap-6">
+      {categories.map((cat:any)=>(
+        <a href={`/category/${cat.id}`} class="group">
+          <div class="p-10 border border-gray-200 rounded shadow group-hover:bg-black group-hover:text-white group-hover:scale-x-125">
+            <img src="/png/obat1.jpg" alt=""/>
+            <h3>{cat.name}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+     <div class="flex mt-10 items-center gap-6">
+        <img src="/png/obat2.jpg" alt="">
+        <img src="/png/obat1.jpg" alt="">
+        <img src="/png/obat3.jpg" alt="">
+    </div>
+   </div>
+
+   <!--List Produk -->
+   <div class="container mx-auto py-16">
+    <h3 class="text-3xl font-bold">Products</h3>
+
+    <div class="grid grid-cols-4 gap-4 mt-10">
+      {products.map((prod:any)=>(
+        <a href={`/products/${prod.id}`} class="group">
+          <div class="p-4 border border-gray-200 group-hover:-translate-y-1.5 transition-all">
+            <h3 class="text-2xl font-semibold">{prod.name}</h3>
+            <p class="text-pink-700 font-semibold text-xl">{prod.price}</p>
+          </div>
+        </a>
+        
+      ))}
+    </div>
+   </div>
+</FrontendLayout>

@@ -1,0 +1,136 @@
+---
+import "../styles/global.css"
+
+// Data Simulasi Transaksi
+const stats = [
+    { label: "Total Omzet", value: "Rp 12.450.000", color: "text-green-600" },
+    { label: "Pesanan Baru", value: "8", color: "text-blue-600" },
+    { label: "Produk Terjual", value: "142", color: "text-purple-600" }
+];
+
+const transaksiTerakhir = [
+    { id: "TRX-001", nama: "Andi Herlambang", obat: "Paracetamol", total: "Rp 40.000", status: "Selesai" },
+    { id: "TRX-002", nama: "Siti Aminah", obat: "Vitamin C", total: "Rp 25.000", status: "Proses" },
+    { id: "TRX-003", nama: "Budi Utomo", obat: "Antasida", total: "Rp 18.000", status: "Selesai" },
+];
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Genexmart - Dashboard & Transaksi</title>
+</head>
+<body>
+    <header class="flex items-center justify-between px-8 bg-white border-b border-gray-100">
+        <div class="flex items-center gap-2">
+            <span class="text-green-600 font-bold text-2xl"> Genexmart</span>
+        </div>
+        <nav class="flex gap-8 text-gray-500 font-medium">
+            <a href="#" class="text-green-600">Home</a>
+            <a href="#">Product</a>
+            <a href="#">Laporan Transaksi</a>
+        </nav>
+    </header>
+
+    <aside class="p-6 border-r border-gray-100 bg-white">
+        <h3 class="font-bold text-gray-800 mb-4 uppercase text-sm tracking-wider">Kategori</h3>
+        <nav class="flex flex-col gap-2">
+            <a href="#" class="p-3 text-gray-600 hover:bg-green-50 rounded-lg transition">Semua Produk</a>
+            <a href="#" class="p-3 bg-green-600 text-white rounded-lg flex justify-between items-center shadow-md">
+                Obat-Obatan <span>&rsaquo;</span>
+            </a>
+            <a href="#" class="p-3 text-gray-600 hover:bg-green-50 rounded-lg transition">Obat Resep</a>
+            <a href="#" class="p-3 text-gray-600 hover:bg-green-50 rounded-lg transition">Obat Bebas</a>
+        </nav>
+    </aside>
+
+    <main class="overflow-y-auto bg-gray-50/50 p-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            {stats.map(s => (
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-sm text-gray-500 mb-1">{s.label}</p>
+                    <p class={`text-2xl font-bold ${s.color}`}>{s.value}</p>
+                </div>
+            ))}
+        </div>
+
+        <section class="mb-10 p-10 from-green-100 to-green-50 rounded-3xl flex items-center justify-between border border-green-100">
+            <div class="max-w-md">
+                <h2 class="text-gray-700 text-xl font-medium">Temukan berbagai produk obat-obatan berkualitas</h2>
+            </div>
+            <div class="hidden md:block text-4xl"></div>
+        </section>
+
+        <section class="mb-10 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-6 border-b border-gray-50 flex justify-between items-center">
+                <h3 class="font-bold text-gray-800">Riwayat Transaksi Penjualan</h3>
+                <button class="text-sm text-green-600 font-semibold hover:underline">Download Laporan</button>
+            </div>
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 text-gray-400 text-xs uppercase">
+                    <tr>
+                        <th class="px-6 py-4">ID</th>
+                        <th class="px-6 py-4">Pelanggan</th>
+                        <th class="px-6 py-4">Item</th>
+                        <th class="px-6 py-4">Total</th>
+                        <th class="px-6 py-4">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    {transaksiTerakhir.map(t => (
+                        <tr class="hover:bg-gray-50 transition text-sm text-gray-700">
+                            <td class="px-6 py-4 font-mono">{t.id}</td>
+                            <td class="px-6 py-4 font-semibold">{t.nama}</td>
+                            <td class="px-6 py-4">{t.obat}</td>
+                            <td class="px-6 py-4 font-bold">{t.total}</td>
+                            <td class="px-6 py-4">
+                                <span class={`px-3 py-1 rounded-full text-xs font-bold ${t.status === 'Selesai' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
+                                    {t.status}
+                                </span>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h3 class="text-xl font-bold text-gray-800 mb-6">Produk Obat Terbaru</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="h-40 bg-gray-100 rounded-xl mb-4 flex items-center justify-center text-gray-400 font-bold">IMAGE</div>
+                    <h4 class="text-center font-semibold text-gray-700">Paracetamol</h4>
+                    <p class="text-center text-green-600 font-bold mb-4">Rp. 20.000</p>
+                    <button class="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">Beli Sekarang</button>
+                </div>
+                </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 p-4 text-center text-gray-400 text-sm">
+        &copy; 2026 Genexmart - Solusi Kesehatan Anda
+    </footer>
+</body>
+</html>
+
+<style>
+    body {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        grid-template-rows: 70px 1fr auto;
+        grid-template-areas:
+            "header header"
+            "aside main"
+            "footer footer";
+        height: 100vh;
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+    }
+    header { grid-area: header; }
+    aside { grid-area: aside; }
+    main { grid-area: main; }
+    footer { grid-area: footer; }
+
+    main::-webkit-scrollbar { width: 6px; }
+    main::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+</style>

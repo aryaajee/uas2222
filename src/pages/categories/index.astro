@@ -1,0 +1,66 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+
+const res = await fetch("http://localhost:3000/categories");
+const categories = await res.json();
+---
+
+<DashboardLayout>
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-bold">List Data Categories</h2>
+
+    <a
+      href="/admin/categories/create"
+      class="px-4 py-2 bg-amber-700 text-white rounded"
+    >
+      + Buat Category Baru
+    </a>
+  </div>
+
+  <table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {
+        categories.map((cat: any) => (
+          <tr>
+            <td>
+              <img
+                src={cat.image}
+                alt={cat.name}
+                width="80"
+                style="border-radius:8px"
+              />
+            </td>
+            <td>{cat.name}</td>
+            <td>
+              <a href={`/admin/categories/edit/${cat.id}`}>Edit</a>
+              |
+              <button onclick={`deleteItem(${cat.id})`}>
+                Delete
+              </button>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</DashboardLayout>
+
+<script is:inline>
+  async function deleteItem(id) {
+    if (confirm("Apakah anda yakin?")) {
+      await fetch(`http://localhost:3000/categories/${id}`, {
+        method: "DELETE"
+      });
+
+      location.reload();
+    }
+  }
+</script>

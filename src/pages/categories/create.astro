@@ -1,0 +1,32 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+
+
+//ketika form di submit
+if(Astro.request.method === "POST"){
+    const data = await Astro.request.formData();
+    const body  = Object.fromEntries(data);
+
+    await fetch(`http://localhost:3000/categories`,{
+        method:"POST",
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(body)
+    })
+
+    return Astro.redirect("/categories")
+}
+---
+
+<DashboardLayout>
+    <h2>Buat Data Category</h2>
+
+    <form method="POST">
+        <div>
+            <label for="name">Nama</label>
+            <input type="text" name="name" placeholder="Input Nama">
+        </div>
+        <div>
+            <button type="submit">Simpan</button>
+        </div>
+    </form>
+</DashboardLayout>
